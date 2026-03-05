@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkForce — Employee Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="toast" id="toast">
+    <span id="toastIcon" class="toast-icon"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-icon-wrap edit-wrap">✎</div>
+        <div>
+          <div class="modal-title">Edit Employee</div>
+          <div class="modal-sub">Update the details below</div>
+        </div>
+      </div>
+      <div class="modal-fields">
+        <div class="field-wrap">
+          <label>Full Name</label>
+          <input class="modal-input" id="editName" placeholder="e.g. Sarah Johnson" />
+        </div>
+        <div class="field-wrap">
+          <label>Profession</label>
+          <input class="modal-input" id="editProfession" placeholder="e.g. UI Designer" />
+        </div>
+        <div class="field-wrap">
+          <label>Department</label>
+          <input class="modal-input" id="editDept" placeholder="e.g. Design" />
+        </div>
+        <div class="field-wrap">
+          <label>Age</label>
+          <input class="modal-input" id="editAge" placeholder="e.g. 28" type="number" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+        <button class="btn-save" onclick="saveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal modal-center">
+      <div class="delete-icon-wrap">🗑️</div>
+      <div class="modal-title" style="text-align:center">Remove Employee?</div>
+      <div class="modal-sub" style="text-align:center;margin-bottom:28px">This action cannot be undone. Please confirm.</div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn-delete" onclick="confirmDelete()">Yes, Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+
+      <div class="logo">
+        <div class="logo-icon">🌿</div>
+        <div class="logo-text">Work<span>Force</span></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Age</div>
+          <div class="stat-value" id="statAvgAge">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Depts</div>
+          <div class="stat-value" id="statDepts">0</div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-label">New Employee</div>
+
+        <div class="field-wrap">
+          <label>Full Name</label>
+          <input class="form-input" id="name" placeholder="e.g. Alex Turner" />
+        </div>
+        <div class="field-wrap">
+          <label>Profession</label>
+          <input class="form-input" id="profession" placeholder="e.g. Developer" />
+        </div>
+        <div class="field-wrap">
+          <label>Department</label>
+          <select class="form-input" id="department">
+            <option value="" disabled selected>Select department</option>
+            <option>Engineering</option>
+            <option>Design</option>
+            <option>Marketing</option>
+            <option>Sales</option>
+            <option>HR</option>
+            <option>Finance</option>
+            <option>Operations</option>
+          </select>
+        </div>
+        <div class="field-wrap">
+          <label>Age</label>
+          <input class="form-input" id="age" placeholder="e.g. 30" type="number" min="16" max="80" />
+        </div>
+
+        <button class="add-btn" id="addBtn">
+          <span>＋</span> Add Employee
+        </button>
+      </div>
+
+    </aside>
+
+    <main class="main">
+
+      <div class="main-header">
+        <div class="page-title">
+          Team Directory
+          <span>Manage and track your entire workforce</span>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" id="searchInput" placeholder="Search by name or role…" />
+          </div>
+          <select class="filter-select" id="filterDept">
+            <option value="">All Departments</option>
+            <option>Engineering</option>
+            <option>Design</option>
+            <option>Marketing</option>
+            <option>Sales</option>
+            <option>HR</option>
+            <option>Finance</option>
+            <option>Operations</option>
+          </select>
+          <button class="sort-btn" id="sortBtn">⇅ <span id="sortLabel">Newest</span></button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-head">
+          <div>#</div>
+          <div>Employee</div>
+          <div>Department</div>
+          <div>Profession</div>
+          <div>Age</div>
+          <div style="text-align:right">Actions</div>
+        </div>
+        <div id="employeeList"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
